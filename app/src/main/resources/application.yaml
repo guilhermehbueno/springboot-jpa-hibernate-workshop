@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/kotlin-gradle-step-by-step
+    username: user
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      pool-name: HikariPool
+      data-source-properties:
+        reWriteBatchedInserts: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+        order_updates: true
+        order_inserts: true
+    open-in-view: false
+logging:
+  level:
+    org.hibernate.SQL: WARN
+    org.hibernate.orm.jdbc.bind: WARN
+
+decorator:
+  datasource:
+    p6spy:
+      enable-logging: true
+      logging: "slf4j"
+
+logging.level.p6spy: "DEBUG"
